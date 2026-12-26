@@ -4,410 +4,579 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1769e8">
 <title>Chat Chat</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f7ff;color:#17243a}
+:root{
+ --blue:#075bea;
+ --blue2:#168cff;
+ --white:#fff;
+ --ink:#101b32;
+ --muted:#718096;
+ --line:#e5ecf8;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f4f7ff;
+ font-family:Arial,sans-serif;color:var(--ink)
+}
 button,input,textarea{font:inherit}
-button{cursor:pointer;border:0}
-header{background:white;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0000000a}
-.logo{display:flex;align-items:center;gap:10px;color:#1769e8;font-size:22px;font-weight:bold}
-.logo-icon{background:#1769e8;color:white;width:40px;height:40px;border-radius:13px;display:grid;place-items:center}
-.header-actions{display:flex;gap:17px}
-.header-actions button{background:none;color:#1769e8;font-size:23px}
-main{max-width:650px;margin:auto;padding:15px;padding-bottom:105px}
-.page{display:none}
+button{cursor:pointer}
+.app{
+ max-width:520px;min-height:100vh;
+ margin:auto;background:white;
+ padding-bottom:90px;
+}
+header{
+ background:linear-gradient(120deg,#064de0,#087cff);
+ color:white;padding:14px 18px 18px;
+}
+.statusbar{
+ display:flex;justify-content:space-between;
+ font-weight:bold;font-size:14px;margin-bottom:15px;
+}
+.topbar{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:800}
+.logo{
+ width:48px;height:48px;border:3px solid white;
+ border-radius:16px;display:grid;place-items:center;
+ font-size:29px;font-weight:900;
+}
+.actions{display:flex;gap:9px}
+.actions button{
+ border:0;color:white;background:#ffffff20;
+ border-radius:50%;width:42px;height:42px;font-size:23px;
+}
+.page{display:none;padding:16px}
 .page.active{display:block}
-.profile-card{background:linear-gradient(135deg,#0751c9,#2389ff);color:white;border-radius:20px;padding:20px;margin-bottom:20px}
-.profile-top{display:flex;align-items:center;gap:14px}
-.avatar{width:55px;height:55px;border-radius:50%;background:#dceaff;color:#1769e8;display:grid;place-items:center;font-size:22px;font-weight:bold;flex-shrink:0;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.profile-card .avatar{width:72px;height:72px;border:3px solid white}
-.profile-card button{background:white;color:#1769e8;padding:9px 13px;border-radius:20px;margin-top:14px;font-weight:bold}
-.section-title{font-size:19px;margin:20px 0 13px}
-.search-box{display:flex;background:white;border-radius:14px;padding:13px;gap:10px;margin-bottom:17px}
-.search-box input{border:0;outline:0;width:100%;background:transparent}
-.online-list,.status-list{display:flex;gap:15px;overflow-x:auto;padding:5px 0 12px}
-.online-person,.status-person{text-align:center;min-width:62px;cursor:pointer}
-.online-person .avatar,.status-person .avatar{margin:auto auto 7px;border:2px solid #1769e8}
-.online-dot{width:12px;height:12px;background:#13c76a;border:2px solid white;border-radius:50%;position:relative;margin:-17px 0 8px 44px}
-.status-person .avatar{border:3px solid #20bd75}
-.chat-item,.friend-item{background:white;padding:13px;border-radius:15px;display:flex;align-items:center;gap:12px;margin-bottom:10px;cursor:pointer}
+.profile-banner{
+ margin-top:0;background:linear-gradient(120deg,#075bea,#087cff);
+ border:5px solid white;border-radius:28px;
+ color:white;padding:14px;display:flex;
+ align-items:center;gap:13px;min-height:190px;
+ box-shadow:0 3px 12px #075bea20;
+}
+.avatar{
+ width:58px;height:58px;flex-shrink:0;
+ border-radius:50%;display:grid;place-items:center;
+ color:white;font-size:22px;font-weight:bold;
+ border:3px solid white;
+ background:linear-gradient(135deg,#102a67,#168cff);
+}
+.avatar.large{width:105px;height:105px;font-size:35px}
+.avatar.ronaldo{background:linear-gradient(135deg,#8e142b,#e84d36)}
+.avatar.alex{background:linear-gradient(135deg,#e5a04c,#542b22)}
+.avatar.sarah{background:linear-gradient(135deg,#a35cbd,#e5a3c2)}
+.avatar.rally{background:linear-gradient(135deg,#001c53,#087cff)}
+.profile-info{flex:1;min-width:0}
+.profile-info h2{font-size:27px;margin:0 0 9px}
+.profile-info p{margin:7px 0;font-size:15px}
+.edit-button{
+ border:2px solid #57b7ff;background:#ffffff15;
+ color:white;border-radius:30px;padding:12px;
+ font-weight:bold;white-space:nowrap;
+}
+.heading{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:18px 0 10px;
+}
+.heading h3{margin:0;font-size:21px}
+.blue-link{border:0;background:none;color:var(--blue);font-weight:bold}
+.stories{
+ display:flex;gap:12px;overflow-x:auto;
+ padding:3px 0 14px;
+}
+.story{
+ min-width:73px;border:0;background:none;
+ text-align:center;color:var(--ink);
+ padding:0;
+}
+.story-circle{
+ width:70px;height:70px;border:4px solid var(--blue);
+ border-radius:50%;margin:auto auto 6px;
+ display:grid;place-items:center;
+ font-size:23px;font-weight:bold;color:white;
+ background:linear-gradient(135deg,#063b9a,#55baff);
+ position:relative;
+}
+.story-circle.ronaldo{background:linear-gradient(135deg,#a60b2e,#e95d32)}
+.story-circle.alex{background:linear-gradient(135deg,#e8a64c,#50301e)}
+.story-circle.sarah{background:linear-gradient(135deg,#287fba,#c77bd3)}
+.story-circle.rally{background:linear-gradient(135deg,#001b55,#087cff)}
+.story-circle.add{background:var(--blue);font-size:36px}
+.story small{font-size:12px;font-weight:bold}
+.dot{
+ position:absolute;bottom:-1px;right:-3px;
+ width:18px;height:18px;border-radius:50%;
+ background:#13cb58;border:2px solid white;
+}
+.divider{border:0;border-top:1px solid var(--line);margin:7px 0}
+.search{
+ width:100%;padding:13px 15px;
+ border:1px solid var(--line);border-radius:13px;
+ background:#f7f9ff;outline:none;margin-bottom:10px;
+}
+.chat-list{display:flex;flex-direction:column}
+.chat{
+ display:flex;align-items:center;gap:12px;
+ padding:12px 2px;border-bottom:1px solid var(--line);
+ background:white;border-top:0;border-left:0;border-right:0;
+ width:100%;text-align:left;
+}
+.chat .avatar{width:64px;height:64px}
 .chat-info{flex:1;min-width:0}
-.chat-info strong{display:block;margin-bottom:5px}
-.chat-info p{color:#718096;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chat-time{font-size:12px;color:#718096}
-.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:white;border-top:1px solid #e3eaf5;display:flex;justify-content:space-around;padding:10px 3px 15px;z-index:10}
-.nav-btn{background:none;color:#8998b0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;min-width:55px}
-.nav-btn span{font-size:22px}
-.nav-btn.active{color:#1769e8;font-weight:bold}
-.primary-btn{background:#1769e8;color:white;padding:12px 17px;border-radius:12px;font-weight:bold}
-.secondary-btn{background:#e7f0ff;color:#1769e8;padding:10px 14px;border-radius:12px;font-weight:bold}
-.form-input{width:100%;padding:13px;border:1px solid #dce5f2;border-radius:12px;margin:8px 0 15px;outline-color:#1769e8;background:white}
-.profile-details{background:white;padding:20px;border-radius:18px;text-align:center}
-.profile-details .avatar{width:95px;height:95px;margin: auto auto 12px;font-size:35px}
-.profile-details p{color:#718096;margin-top:7px}
-.profile-stat{display:flex;justify-content:space-around;margin-top:22px;border-top:1px solid #edf0f5;padding-top:18px}
-.setting-row{background:white;padding:17px;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between;cursor:pointer}
-#conversation{position:fixed;inset:0;background:#f3f7ff;z-index:20;display:none;flex-direction:column}
-.chat-header{background:white;padding:12px;display:flex;align-items:center;gap:12px}
-.chat-header button{background:none;color:#1769e8;font-size:24px}
-.chat-header .spacer{flex:1}
-.chat-header .call-btn{font-size:20px;padding:5px}
-.chat-messages{flex:1;overflow-y:auto;padding:15px}
-.message{width:fit-content;max-width:82%;padding:11px 13px;border-radius:16px;margin-bottom:12px;background:white;overflow-wrap:anywhere}
-.message.mine{margin-left:auto;background:#1769e8;color:white}
-.message small{display:block;opacity:.7;font-size:10px;margin-top:5px}
-.message img{max-width:100%;max-height:230px;border-radius:10px;display:block}
-.message audio{max-width:100%;width:230px}
-.message-form{background:white;padding:10px;display:flex;gap:8px;align-items:center}
-.message-form input{flex:1;min-width:0;border:0;outline:0;background:#f0f4fa;border-radius:25px;padding:13px}
-.message-form button{background:#1769e8;color:white;border-radius:50%;width:43px;height:43px;font-size:18px;flex-shrink:0}
-.tool-btn{background:#e7f0ff!important;color:#1769e8!important}
-.empty{text-align:center;color:#8190a5;padding:25px 10px}
-.hidden{display:none!important}
-.status-add{background:white;border:2px dashed #1769e8;color:#1769e8;border-radius:15px;padding:13px;margin-bottom:10px;width:100%;text-align:left}
-.modal{position:fixed;inset:0;background:#071326eF;z-index:40;display:none;align-items:center;justify-content:center;padding:18px}
-.modal-box{background:white;color:#17243a;border-radius:18px;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
-.modal-box img{max-width:100%;max-height:65vh;object-fit:contain;border-radius:12px}
-.modal-close{float:right;background:#e7f0ff;color:#1769e8;border-radius:20px;padding:7px 12px}
-.call-screen{text-align:center;padding:35px 10px}
-.call-screen .avatar{width:110px;height:110px;margin:25px auto}
-.call-screen h2{margin-bottom:8px}
-.call-screen p{color:#718096;margin-bottom:25px}
-.danger-btn{background:#e53935;color:white;padding:13px 22px;border-radius:25px;font-weight:bold}
-.status-image{width:100%;max-height:65vh;object-fit:contain;border-radius:12px}
-.status-caption{margin:12px 0;color:#52627a}
-.small-note{font-size:12px;color:#718096;margin:10px 0}
+.chat-info strong{font-size:17px;display:block;margin-bottom:7px}
+.chat-info p{
+ margin:0;color:#35435c;font-size:14px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.chat-right{text-align:right;min-width:54px;font-size:13px;color:#34415b}
+.badge{
+ display:inline-grid;place-items:center;
+ min-width:25px;height:25px;padding:0 5px;
+ border-radius:50%;background:var(--blue);
+ color:white;margin-top:8px;font-size:12px;
+}
+.bottom{
+ position:fixed;bottom:0;left:50%;
+ transform:translateX(-50%);
+ max-width:520px;width:100%;
+ display:flex;align-items:center;justify-content:space-around;
+ background:white;border-top:1px solid var(--line);
+ padding:9px 3px max(12px,env(safe-area-inset-bottom));
+ z-index:5;
+}
+.nav{
+ background:none;border:0;color:#26344c;
+ display:flex;flex-direction:column;align-items:center;
+ gap:3px;font-size:12px;min-width:57px;
+}
+.nav .symbol{font-size:26px}
+.nav.active{color:var(--blue);font-weight:bold}
+.nav.create .symbol{
+ background:var(--blue);color:white;
+ width:58px;height:58px;border-radius:50%;
+ display:grid;place-items:center;font-size:36px;
+ margin-top:-28px;box-shadow:0 4px 12px #075bea44;
+}
+.page-title{font-size:25px;margin:7px 0 20px}
+.card{
+ padding:17px;border:1px solid var(--line);
+ border-radius:18px;margin:12px 0;
+}
+.primary,.secondary{
+ padding:11px 16px;border:0;border-radius:12px;
+ font-weight:bold;
+}
+.primary{background:var(--blue);color:white}
+.secondary{background:#eaf3ff;color:var(--blue)}
+.person{
+ display:flex;align-items:center;gap:12px;
+ padding:12px 0;border-bottom:1px solid var(--line);
+}
+.person-info{flex:1}
+.person-info strong{display:block}
+.person-info small{color:var(--muted)}
+.field{
+ width:100%;padding:13px;border:1px solid var(--line);
+ border-radius:12px;margin:7px 0 15px;
+}
+label{font-size:13px;font-weight:bold}
+.overlay{
+ display:none;position:fixed;inset:0;
+ background:#07162d88;z-index:10;
+ align-items:center;justify-content:center;padding:15px;
+}
+.overlay.show{display:flex}
+.modal{
+ width:100%;max-width:430px;background:white;
+ padding:19px;border-radius:22px;
+ max-height:85vh;overflow:auto;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{margin:0 0 15px}
+.close{
+ border:0;border-radius:50%;background:#eaf3ff;
+ color:var(--blue);width:34px;height:34px;font-size:21px;
+}
+.messages{
+ display:flex;flex-direction:column;gap:10px;
+ max-height:50vh;overflow:auto;min-height:180px;padding:10px 0;
+}
+.bubble{
+ max-width:80%;padding:12px;border-radius:16px;
+ background:#edf3fb;align-self:flex-start;
+ overflow-wrap:anywhere;
+}
+.bubble.mine{background:var(--blue);color:white;align-self:flex-end}
+.compose{display:flex;gap:7px}
+.compose input{
+ flex:1;min-width:0;padding:12px;border:1px solid var(--line);
+ border-radius:25px;
+}
+.compose button{
+ width:45px;height:45px;border:0;border-radius:50%;
+ background:var(--blue);color:white;font-size:20px;
+}
+.notice{background:#eaf3ff;color:var(--blue);padding:12px;border-radius:12px;font-size:13px}
 </style>
 </head>
 
 <body>
+<div class="app">
 
 <header>
-  <div class="logo"><div class="logo-icon">●</div>Chat Chat</div>
-  <div class="header-actions">
-    <button onclick="searchChats()">⌕</button>
-    <button onclick="showNotifications()">♧</button>
+ <div class="statusbar">
+  <span>9:45</span><span>▮ ▮ ▮　 Wi-Fi　85%</span>
+ </div>
+ <div class="topbar">
+  <div class="brand"><div class="logo">C</div>Chat Chat</div>
+  <div class="actions">
+   <button onclick="searchChats()">⌕</button>
+   <button onclick="notifications()">♧</button>
+   <button onclick="go('profile')">●</button>
   </div>
+ </div>
 </header>
 
-<main>
+<!-- HOME SCREEN -->
+<section class="page active" id="home">
 
-<section id="chatsPage" class="page active">
-  <div class="profile-card">
-    <div class="profile-top">
-      <div class="avatar" id="smallAvatar">R</div>
-      <div><h2 id="homeName">Rally</h2><p id="homeUsername">@RallyXmon</p></div>
-    </div>
-    <button onclick="openPage('profile')">Edit Profile →</button>
+ <div class="profile-banner">
+  <div class="avatar large">R</div>
+  <div class="profile-info">
+   <h2 id="homeName">Rally 💙</h2>
+   <p id="homeHandle">@RallyXmon</p>
+   <p id="homeBio">Dream Big. Stay Strong. 💙</p>
   </div>
+  <button class="edit-button" onclick="go('profile')">✎ Edit Profile</button>
+ </div>
 
-  <h3 class="section-title">Status Updates</h3>
-  <button class="status-add" onclick="document.getElementById('statusFile').click()">＋ Add a photo or video status</button>
-  <input id="statusFile" type="file" accept="image/*,video/*" hidden onchange="addStatus(event)">
-  <div class="status-list" id="statusList"></div>
+ <div class="heading">
+  <h3>Status Updates</h3>
+  <button class="blue-link" onclick="addStatus()">My Status +</button>
+ </div>
 
-  <div class="search-box">🔍<input id="chatSearch" placeholder="Search conversations..." oninput="renderChats()"></div>
-  <h3 class="section-title">Online Friends</h3>
-  <div class="online-list" id="onlineList"></div>
-  <h3 class="section-title">Recent Chats</h3>
-  <div id="chatList"></div>
+ <div class="stories" id="stories"></div>
+ <hr class="divider">
+
+ <div class="heading">
+  <h3>💬 Messages</h3>
+  <button class="blue-link" onclick="searchChats()">⌕ Search</button>
+ </div>
+ <input class="search" id="searchInput"
+ placeholder="Search conversations..." oninput="renderChats()">
+ <div class="chat-list" id="chatList"></div>
 </section>
 
-<section id="friendsPage" class="page">
-  <h2 class="section-title">My Friends</h2>
-  <div class="search-box">🔍<input id="friendSearch" placeholder="Find friends..." oninput="renderFriends()"></div>
-  <div id="friendList"></div>
-  <button class="primary-btn" onclick="addFriend()">＋ Add Friend</button>
+<!-- FRIENDS SCREEN -->
+<section class="page" id="friends">
+ <h2 class="page-title">Friends</h2>
+ <input class="search" id="friendSearch"
+ placeholder="Search friends..." oninput="renderFriends()">
+ <div id="friendList"></div>
+ <div class="card">
+  <h3>Add a friend</h3>
+  <button class="primary" onclick="addFriend()">+ Add Friend</button>
+ </div>
 </section>
 
-<section id="profilePage" class="page">
-  <h2 class="section-title">My Profile</h2>
-  <div class="profile-details">
-    <div class="avatar" id="profileAvatar">R</div>
-    <h2 id="profileName">Rally</h2>
-    <p id="profileUsername">@RallyXmon</p>
-    <p id="profileBio">Dream Big. Stay Strong. 💙</p>
-    <div class="profile-stat">
-      <div><strong id="friendCount">0</strong><p>Friends</p></div>
-      <div><strong>0</strong><p>Groups</p></div>
-    </div>
-  </div>
+<!-- NEW CHAT SCREEN -->
+<section class="page" id="newchat">
+ <h2 class="page-title">New Chat</h2>
+ <input class="search" id="newSearch"
+ placeholder="Find someone..." oninput="renderNew()">
+ <div id="newPeople"></div>
+</section>
 
-  <h3 class="section-title">Profile picture</h3>
-  <input id="avatarFile" type="file" accept="image/*" hidden onchange="changeAvatar(event)">
-  <button class="secondary-btn" onclick="document.getElementById('avatarFile').click()">Choose from Gallery</button>
-  <button class="secondary-btn" onclick="removeAvatar()">Remove Picture</button>
-
-  <h3 class="section-title">Edit your profile</h3>
-  <label>Full name</label>
-  <input class="form-input" id="editName" placeholder="Your name">
+<!-- PROFILE SCREEN -->
+<section class="page" id="profile">
+ <h2 class="page-title">My Profile</h2>
+ <div class="card" style="text-align:center">
+  <div class="avatar large" style="margin:auto">R</div>
+  <h2 id="profileName">Rally</h2>
+  <p id="profileHandle">@RallyXmon</p>
+  <p id="profileBio">Dream Big. Stay Strong. 💙</p>
+ </div>
+ <div class="card">
+  <h3>Edit Profile</h3>
+  <label>Name</label>
+  <input class="field" id="editName">
   <label>Username</label>
-  <input class="form-input" id="editUsername" placeholder="Your username">
-  <label>About me</label>
-  <textarea class="form-input" id="editBio" placeholder="Tell people about yourself"></textarea>
-  <button class="primary-btn" onclick="saveProfile()">Save Profile</button>
+  <input class="field" id="editHandle">
+  <label>Bio</label>
+  <textarea class="field" id="editBio" rows="3"></textarea>
+  <button class="primary" onclick="saveProfile()">Save Profile</button>
+ </div>
 </section>
 
-<section id="settingsPage" class="page">
-  <h2 class="section-title">Settings</h2>
-  <div class="setting-row" onclick="openPage('profile')"><span>👤 Account and Profile</span><span>›</span></div>
-  <div class="setting-row" onclick="alert('Privacy controls will be connected with the online account system.')"><span>🔒 Privacy</span><span>›</span></div>
-  <div class="setting-row" onclick="requestNotifications()"><span>🔔 Enable Notifications</span><span>›</span></div>
-  <div class="setting-row" onclick="toggleTheme()"><span>🌙 Dark Mode</span><span id="themeStatus">Off</span></div>
-  <div class="setting-row" onclick="alert('Chat Chat version 1.1')"><span>ℹ️ About Chat Chat</span><span>›</span></div>
+<!-- SETTINGS SCREEN -->
+<section class="page" id="settings">
+ <h2 class="page-title">Settings</h2>
+ <div class="card">
+  <h3>Preferences</h3>
+  <p>Notifications <input type="checkbox" checked></p>
+  <p>Message sounds <input type="checkbox" checked></p>
+  <p>Online status <input type="checkbox" checked></p>
+  <p>Read receipts <input type="checkbox" checked></p>
+ </div>
+ <div class="card">
+  <h3>Privacy</h3>
+  <button class="secondary" onclick="info('Privacy','Your demo data is stored on this device.')">Privacy information</button>
+ </div>
+ <div class="card">
+  <h3>About</h3>
+  <p>Chat Chat 💙</p>
+  <p>Connect. Share. Communicate.</p>
+  <button class="secondary" onclick="info('About Chat Chat','Welcome to Chat Chat!')">About us</button>
+ </div>
+ <div class="notice">This prototype stores demo data on your device. Online messaging and calls require a backend connection.</div>
 </section>
 
-</main>
-
-<nav class="bottom-nav">
-  <button class="nav-btn active" onclick="openPage('chats')"><span>▣</span>Chats</button>
-  <button class="nav-btn" onclick="openPage('friends')"><span>♧</span>Friends</button>
-  <button class="nav-btn" onclick="newChat()"><span>＋</span>New Chat</button>
-  <button class="nav-btn" onclick="openPage('profile')"><span>●</span>Profile</button>
-  <button class="nav-btn" onclick="openPage('settings')"><span>⚙</span>Settings</button>
+<nav class="bottom">
+ <button class="nav active" data-page="home" onclick="go('home')">
+  <span class="symbol">⌂</span>Chats
+ </button>
+ <button class="nav" data-page="friends" onclick="go('friends')">
+  <span class="symbol">♟</span>Friends
+ </button>
+ <button class="nav create" data-page="newchat" onclick="go('newchat')">
+  <span class="symbol">+</span>New Chat
+ </button>
+ <button class="nav" data-page="profile" onclick="go('profile')">
+  <span class="symbol">●</span>Profile
+ </button>
+ <button class="nav" data-page="settings" onclick="go('settings')">
+  <span class="symbol">⚙</span>Settings
+ </button>
 </nav>
-
-<div id="conversation">
-  <div class="chat-header">
-    <button onclick="closeChat()">←</button>
-    <div class="avatar" id="conversationAvatar">A</div>
-    <div style="flex:1">
-      <strong id="conversationName">Friend</strong>
-      <p style="font-size:12px;color:#13b76a">Chat Chat</p>
-    </div>
-    <button class="call-btn" onclick="startCall('voice')">📞</button>
-    <button class="call-btn" onclick="startCall('video')">📹</button>
-  </div>
-
-  <div class="chat-messages" id="messages"></div>
-
-  <form class="message-form" onsubmit="sendMessage(event)">
-    <button type="button" class="tool-btn" onclick="document.getElementById('photoFile').click()">＋</button>
-    <input id="messageInput" placeholder="Write a message..." autocomplete="off">
-    <button type="button" class="tool-btn" id="recordBtn" onclick="toggleRecording()">🎙</button>
-    <button type="submit">➤</button>
-  </form>
-  <input id="photoFile" type="file" accept="image/*" hidden onchange="sendPhoto(event)">
 </div>
 
-<div class="modal" id="generalModal" onclick="if(event.target===this)closeModal()">
-  <div class="modal-box" id="modalContent"></div>
+<div class="overlay" id="overlay" onclick="outside(event)">
+ <div class="modal">
+  <div class="modal-head">
+   <h3 id="modalTitle">Chat Chat</h3>
+   <button class="close" onclick="closeModal()">×</button>
+  </div>
+  <div id="modalContent"></div>
+ </div>
 </div>
 
 <script>
-let profile = JSON.parse(localStorage.getItem("cc_profile")) || {
-  name:"Rally",username:"RallyXmon",bio:"Dream Big. Stay Strong. 💙",avatar:""
+const initial={
+ profile:{name:"Rally",handle:"@RallyXmon",bio:"Dream Big. Stay Strong. 💙"},
+ friends:[
+  {id:1,name:"Alex Morgan",color:"alex"},
+  {id:2,name:"Sarah Lee",color:"sarah"},
+  {id:3,name:"David James",color:""},
+  {id:4,name:"James Brown",color:""}
+ ],
+ chats:[
+  {id:1,name:"RallyXmon Official",last:"Welcome to Chat Chat! 💙",time:"9:20 PM",unread:1,color:"rally",messages:[]},
+  {id:2,name:"Ronaldo Fans",last:"Portugal is the best! 🇵🇹🔥",time:"8:57 PM",unread:5,color:"ronaldo",messages:[]},
+  {id:3,name:"Alex Morgan",last:"Bro, what's up? 😊",time:"8:30 PM",unread:0,color:"alex",messages:[]},
+  {id:4,name:"Sarah Lee",last:"See you tomorrow! 💙",time:"7:45 PM",unread:0,color:"sarah",messages:[]},
+  {id:5,name:"Friends Group",last:"James: Let's play Free Fire 🔥",time:"6:50 PM",unread:2,color:"",messages:[]}
+ ],
+ stories:[
+  {name:"My Status",initial:"R",color:""},
+  {name:"Ronaldo",initial:"CR",color:"ronaldo"},
+  {name:"RallyXmon",initial:"R",color:"rally"},
+  {name:"Alex",initial:"A",color:"alex"},
+  {name:"Sarah",initial:"S",color:"sarah"}
+ ]
 };
 
-let friends = JSON.parse(localStorage.getItem("cc_friends")) || [
-  {name:"Alex Morgan",username:"alex",online:true},
-  {name:"Sarah Lee",username:"sarah",online:true},
-  {name:"David James",username:"david",online:false},
-  {name:"James Brown",username:"james",online:true}
-];
+let data;
+try{
+ data=JSON.parse(localStorage.getItem("chatChatData"))||JSON.parse(JSON.stringify(initial));
+}catch(e){data=JSON.parse(JSON.stringify(initial))}
+let current=null;
 
-let chats = JSON.parse(localStorage.getItem("cc_chats")) || [
-  {name:"Alex Morgan",messages:[{type:"text",text:"Hey, what's up?",mine:false,time:"10:42"}]},
-  {name:"Sarah Lee",messages:[{type:"text",text:"How are you?",mine:false,time:"09:30"}]},
-  {name:"David James",messages:[{type:"text",text:"See you later!",mine:false,time:"Yesterday"}]}
-];
-
-let statuses = JSON.parse(localStorage.getItem("cc_statuses")) || [];
-let activeChat = null;
-let recorder = null;
-let recordingChunks = [];
-let recordingStream = null;
-
-function saveData(){
-  try{
-    localStorage.setItem("cc_profile",JSON.stringify(profile));
-    localStorage.setItem("cc_friends",JSON.stringify(friends));
-    localStorage.setItem("cc_chats",JSON.stringify(chats));
-    localStorage.setItem("cc_statuses",JSON.stringify(statuses));
-  }catch(e){
-    alert("Your phone storage is full. Try removing some large photos or voice notes.");
-  }
+function save(){
+ localStorage.setItem("chatChatData",JSON.stringify(data));
 }
-
-function initials(name){
-  return (name || "?").trim().charAt(0).toUpperCase() || "?";
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
-
-function avatarHTML(person){
-  if(person && person.avatar) return `<img src="${person.avatar}" alt="Profile picture">`;
-  return initials(person ? person.name : "?");
+function go(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===id));
+ if(id==="home")renderChats();
+ if(id==="friends")renderFriends();
+ if(id==="newchat")renderNew();
+ if(id==="profile")loadProfile();
 }
-
-function setAvatar(element,person){
-  element.innerHTML="";
-  if(person && person.avatar){
-    const img=document.createElement("img");
-    img.src=person.avatar;
-    img.alt="Profile picture";
-    element.appendChild(img);
-  }else{
-    element.textContent=initials(person ? person.name : "?");
-  }
+function avatar(name,color){
+ return `<div class="avatar ${color||''}">${safe(name.substring(0,2).toUpperCase())}</div>`;
 }
-
-function openPage(page){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.getElementById(page+"Page").classList.add("active");
-  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
-  const index={chats:0,friends:1,profile:3,settings:4}[page];
-  if(index!==undefined)document.querySelectorAll(".nav-btn")[index].classList.add("active");
-  document.getElementById("conversation").style.display="none";
-  if(page==="profile")loadProfileForm();
-  if(page==="friends")renderFriends();
-  if(page==="chats")renderChats();
+function renderStories(){
+ document.getElementById("stories").innerHTML=
+ `<button class="story" onclick="addStatus()">
+ <div class="story-circle add">+</div><small>Add Status</small></button>`+
+ data.stories.map(s=>`
+ <button class="story" onclick="viewStatus('${safe(s.name)}')">
+ <div class="story-circle ${s.color||''}">${safe(s.initial)}
+ <span class="dot"></span></div><small>${safe(s.name)}</small>
+ </button>`).join("");
 }
-
-function renderProfile(){
-  document.getElementById("homeName").textContent=profile.name;
-  document.getElementById("homeUsername").textContent="@"+profile.username;
-  setAvatar(document.getElementById("smallAvatar"),profile);
-  setAvatar(document.getElementById("profileAvatar"),profile);
-  document.getElementById("profileName").textContent=profile.name;
-  document.getElementById("profileUsername").textContent="@"+profile.username;
-  document.getElementById("profileBio").textContent=profile.bio;
-  document.getElementById("friendCount").textContent=friends.length;
-}
-
-function loadProfileForm(){
-  document.getElementById("editName").value=profile.name;
-  document.getElementById("editUsername").value=profile.username;
-  document.getElementById("editBio").value=profile.bio;
-}
-
-function saveProfile(){
-  const name=document.getElementById("editName").value.trim();
-  const username=document.getElementById("editUsername").value.trim().replace(/^@/,"");
-  const bio=document.getElementById("editBio").value.trim();
-  if(!name||!username){alert("Please enter your name and username.");return;}
-  profile.name=name;profile.username=username;profile.bio=bio;
-  saveData();renderProfile();alert("Profile updated!");
-}
-
-function readImage(file,maxWidth=1000){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=()=>{
-      const img=new Image();
-      img.onload=()=>{
-        const scale=Math.min(1,maxWidth/img.width);
-        const canvas=document.createElement("canvas");
-        canvas.width=Math.round(img.width*scale);
-        canvas.height=Math.round(img.height*scale);
-        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-        resolve(canvas.toDataURL("image/jpeg",0.78));
-      };
-      img.onerror=reject;
-      img.src=reader.result;
-    };
-    reader.onerror=reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-async function changeAvatar(event){
-  const file=event.target.files[0];
-  if(!file)return;
-  try{
-    profile.avatar=await readImage(file,500);
-    saveData();renderProfile();
-  }catch(e){alert("Could not load that picture.");}
-  event.target.value="";
-}
-
-function removeAvatar(){
-  profile.avatar="";
-  saveData();renderProfile();
-}
-
-function renderOnline(){
-  const list=document.getElementById("onlineList");
-  list.innerHTML="";
-  friends.filter(f=>f.online).forEach(friend=>{
-    const item=document.createElement("div");
-    item.className="online-person";
-    const av=document.createElement("div");
-    av.className="avatar";setAvatar(av,friend);
-    const dot=document.createElement("div");dot.className="online-dot";
-    const label=document.createElement("small");
-    label.textContent=friend.name.split(" ")[0];
-    item.append(av,dot,label);
-    item.onclick=()=>openConversation(friend.name);
-    list.appendChild(item);
-  });
-}
-
 function renderChats(){
-  const list=document.getElementById("chatList");
-  const search=document.getElementById("chatSearch").value.toLowerCase();
-  list.innerHTML="";
-  const filtered=chats.filter(c=>c.name.toLowerCase().includes(search));
-  if(!filtered.length){list.innerHTML='<div class="empty">No conversations found.</div>';return;}
-  filtered.forEach(chat=>{
-    const last=chat.messages[chat.messages.length-1];
-    const item=document.createElement("div");item.className="chat-item";
-    const av=document.createElement("div");av.className="avatar";
-    const friend=friends.find(f=>f.name===chat.name);
-    setAvatar(av,friend);
-    const info=document.createElement("div");info.className="chat-info";
-    const name=document.createElement("strong");name.textContent=chat.name;
-    const preview=document.createElement("p");
-    preview.textContent=last?(last.type==="photo"?"📷 Photo":last.type==="audio"?"🎙 Voice message":last.text):"Start a conversation";
-    const time=document.createElement("div");time.className="chat-time";time.textContent=last?last.time:"";
-    info.append(name,preview);item.append(av,info,time);
-    item.onclick=()=>openConversation(chat.name);
-    list.appendChild(item);
-  });
+ let q=document.getElementById("searchInput").value.toLowerCase();
+ let list=data.chats.filter(c=>c.name.toLowerCase().includes(q));
+ document.getElementById("chatList").innerHTML=list.length?
+ list.map(c=>`
+ <button class="chat" onclick="openChat(${c.id})">
+ ${avatar(c.name,c.color)}
+ <div class="chat-info">
+ <strong>${safe(c.name)}</strong>
+ <p>${safe(c.last)}</p>
+ </div>
+ <div class="chat-right">${safe(c.time)}
+ ${c.unread?`<div class="badge">${c.unread}</div>`:""}
+ </div>
+ </button>`).join(""):`<p>No conversations found.</p>`;
 }
-
 function renderFriends(){
-  const list=document.getElementById("friendList");
-  const search=document.getElementById("friendSearch").value.toLowerCase();
-  list.innerHTML="";
-  const filtered=friends.filter(f=>f.name.toLowerCase().includes(search)||f.username.toLowerCase().includes(search));
-  if(!filtered.length){list.innerHTML='<div class="empty">No friends found.</div>';return;}
-  filtered.forEach(friend=>{
-    const item=document.createElement("div");item.className="friend-item";
-    const av=document.createElement("div");av.className="avatar";setAvatar(av,friend);
-    const info=document.createElement("div");info.className="chat-info";
-    const name=document.createElement("strong");name.textContent=friend.name;
-    const status=document.createElement("p");status.textContent=friend.online?"Online":"Offline";
-    info.append(name,status);
-    const button=document.createElement("button");button.className="secondary-btn";button.textContent="Message";
-    button.onclick=e=>{e.stopPropagation();openConversation(friend.name);};
-    item.append(av,info,button);item.onclick=()=>openConversation(friend.name);
-    list.appendChild(item);
-  });
+ let q=document.getElementById("friendSearch").value.toLowerCase();
+ let list=data.friends.filter(f=>f.name.toLowerCase().includes(q));
+ document.getElementById("friendList").innerHTML=list.map(f=>`
+ <div class="person">${avatar(f.name,f.color)}
+ <div class="person-info"><strong>${safe(f.name)}</strong><small>Friend</small></div>
+ <button class="primary" onclick="startChat('${safe(f.name)}')">Message</button>
+ </div>`).join("")||"<p>No friends found.</p>";
 }
-
-function openConversation(name){
-  let chat=chats.find(c=>c.name===name);
-  if(!chat){chat={name,messages:[]};chats.push(chat);saveData();}
-  activeChat=name;
-  document.getElementById("conversationName").textContent=name;
-  const friend=friends.find(f=>f.name===name);
-  setAvatar(document.getElementById("conversationAvatar"),friend);
-  document.getElementById("conversation").style.display="flex";
-  renderMessages();
+function renderNew(){
+ let q=document.getElementById("newSearch").value.toLowerCase();
+ let list=data.friends.filter(f=>f.name.toLowerCase().includes(q));
+ document.getElementById("newPeople").innerHTML=list.map(f=>`
+ <div class="person">${avatar(f.name,f.color)}
+ <div class="person-info"><strong>${safe(f.name)}</strong><small>Friend</small></div>
+ <button class="primary" onclick="startChat('${safe(f.name)}')">Chat</button>
+ </div>`).join("")||"<p>No people found.</p>";
 }
-
+function openChat(id){
+ current=data.chats.find(c=>c.id===id);
+ current.unread=0;save();renderChats();
+ document.getElementById("modalTitle").textContent=current.name;
+ renderMessages();showModal();
+}
 function renderMessages(){
-  const chat=chats.find(c=>c.name===activeChat);
-  const list=document.getElementById("messages");
-  list.innerHTML="";
-  if(!chat||!chat.messages.length){list.innerHTML='<div class="empty">Start your conversation!</div>';return;}
-  chat.messages.forEach(message=>{
-    const bubble=document.createElement("div");
-    bubble.className="message"+(message.mine?" mine":"");
-    if(message.type==="photo"){
-      const img=document.createElement("img");img.src=message.data;img.alt="Shared photo";
-      img.onclick=()=>showImage(message.data);
- 
+ document.getElementById("modalContent").innerHTML=`
+ <div class="messages" id="messages">
+ ${current.messages.length?current.messages.map(m=>`
+ <div class="bubble ${m.mine?'mine':''}">${safe(m.text)}</div>`).join(""):"<p>Start your conversation 💙</p>"}
+ </div>
+ <div class="compose">
+ <input id="messageInput" placeholder="Write a message..."
+ onkeydown="if(event.key==='Enter')sendMessage()">
+ <button onclick="sendMessage()">➤</button>
+ </div>`;
+ let box=document.getElementById("messages");box.scrollTop=box.scrollHeight;
+}
+function sendMessage(){
+ let input=document.getElementById("messageInput");
+ let message=input.value.trim();
+ if(!message)return;
+ current.messages.push({text:message,mine:true});
+ current.last=message;
+ current.time=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+ save();renderMessages();renderChats();
+}
+function startChat(name){
+ let c=data.chats.find(x=>x.name===name);
+ if(!c){
+  let f=data.friends.find(x=>x.name===name);
+  c={id:Date.now(),name,last:"Start a conversation 💙",time:"Now",unread:0,color:f?.color||"",messages:[]};
+  data.chats.unshift(c);save();
+ }
+ go("home");openChat(c.id);
+}
+function addFriend(){
+ let name=prompt("Enter your friend's name:");
+ if(!name||!name.trim())return;
+ name=name.trim();
+ if(data.friends.some(f=>f.name.toLowerCase()===name.toLowerCase())){
+  alert("Already added.");return;
+ }
+ data.friends.push({id:Date.now(),name,color:""});
+ save();renderFriends();renderNew();
+}
+function addStatus(){
+ document.getElementById("modalTitle").textContent="Add Status";
+ document.getElementById("modalContent").innerHTML=`
+ <textarea class="field" id="statusText" rows="4" placeholder="What's happening?"></textarea>
+ <button class="primary" onclick="postStatus()">Post Status</button>`;
+ showModal();
+}
+function postStatus(){
+ let text=document.getElementById("statusText").value.trim();
+ if(!text)return alert("Write something first.");
+ data.stories.unshift({name:"My Status",initial:"R",color:"",text});
+ data.stories=data.stories.slice(0,10);
+ save();renderStories();closeModal();
+ alert("Status posted!");
+}
+function viewStatus(name){
+ let s=data.stories.find(x=>x.name===name);
+ document.getElementById("modalTitle").textContent=name;
+ document.getElementById("modalContent").innerHTML=`
+ <div class="card" style="text-align:center;padding:35px 10px">
+ <div style="font-size:38px">💙</div>
+ <h3>${safe(s?.text||"Welcome to Chat Chat!")}</h3>
+ <small>Demo status</small></div>`;
+ showModal();
+}
+function loadProfile(){
+ let p=data.profile;
+ document.getElementById("homeName").textContent=p.name+" 💙";
+ document.getElementById("homeHandle").textContent=p.handle;
+ document.getElementById("homeBio").textContent=p.bio;
+ document.getElementById("profileName").textContent=p.name;
+ document.getElementById("profileHandle").textContent=p.handle;
+ document.getElementById("profileBio").textContent=p.bio;
+ document.getElementById("editName").value=p.name;
+ document.getElementById("editHandle").value=p.handle;
+ document.getElementById("editBio").value=p.bio;
+}
+function saveProfile(){
+ let name=document.getElementById("editName").value.trim();
+ if(!name)return alert("Enter your name.");
+ data.profile={
+ name,
+ handle:document.getElementById("editHandle").value.trim()||"@"+name,
+ bio:document.getElementById("editBio").value.trim()
+ };
+ save();loadProfile();alert("Profile saved! 💙");
+}
+function searchChats(){
+ go("home");document.getElementById("searchInput").focus();
+}
+function notifications(){
+ document.getElementById("modalTitle").textContent="Notifications";
+ document.getElementById("modalContent").innerHTML=`
+ <div class="card">💙 Welcome to Chat Chat!</div>
+ <div class="card">👋 Check your messages.</div>
+ <div class="card">✨ Add a new status.</div>`;
+ showModal();
+}
+function info(title,message){
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalContent").textContent=message;
+ showModal();
+}
+function showModal(){document.getElementById("overlay").classList.add("show")}
+function closeModal(){document.getElementById("overlay").classList.remove("show")}
+function outside(e){if(e.target.id==="overlay")closeModal()}
+
+loadProfile();
+renderStories();
+renderChats();
+renderFriends();
+renderNew();
+</script>
+</body>
+</html>
+
